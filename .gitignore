@@ -1,3 +1,5 @@
 .arch
+__pycache__/
+*.py[cod]
 scripts/interface/main.exe
 software/assembler/assemble.exe
