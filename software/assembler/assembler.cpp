@@ -406,7 +406,7 @@ int Assembler::Assemble(const string& input_file, const string& output_file) {
                 return ASSEMBLER_ERR;
             }
             for (; curr_mem_addr < TEXT_START; curr_mem_addr++) {
-                cout << bitset<8>(0).to_string() << "\n";
+                cout << "0b" << bitset<8>(0).to_string() << ",\n";
                 out_stream << bitset<8>(0).to_string() << "\n";
             }
             continue;
@@ -415,14 +415,14 @@ int Assembler::Assemble(const string& input_file, const string& output_file) {
         // Valid data / instruction
         curr_mem_addr++;
         #ifdef DEBUG
-        cout << bitset<8>(instr_word).to_string() << "\n";
+        cout << "0b" << bitset<8>(instr_word).to_string() << ",\n";
         #endif
         out_stream << bitset<8>(instr_word).to_string() << "\n";
     }
 
     // Padding 
     for (; curr_mem_addr <= TEXT_END; curr_mem_addr++) {
-        cout << bitset<8>(0).to_string() << "\n";
+        cout << "0b" << bitset<8>(0).to_string() << ",\n";
         out_stream << bitset<8>(0).to_string() << "\n";
     }
 
